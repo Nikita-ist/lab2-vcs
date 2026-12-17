@@ -53,6 +53,27 @@ pipeline {
                 archiveArtifacts artifacts: 'artifacts/**', allowEmptyArchive: true
             }
         }
+        stage('Smoke Test') {
+            steps {
+                echo 'Smoke test: запуск собранного приложения...'
+                bat 'dotnet artifacts/publish/CompressionSystem.dll'
+                echo 'Smoke test: проверка доступности Prometheus...'
+                bat 'curl.exe -f http://localhost:9091/-/healthy || exit 1'
+            }
+        }
+        stage('Monitoring Check') {
+            steps {
+                echo 'Проверка метрик: все цели Prometheus должны быть up...'
+                bat 'curl.exe -f "http://localhost:9091/api/v1/query?query=up" || exit 1'
+                powershell '''
+                    $r = Invoke-RestMethod -Uri 'http://localhost:9091/api/v1/query?query=min(up)'
+                    if ($r.data.result.Count -eq 0) { Write-Host 'Нет данных по метрике up'; exit 1 }
+                    $v = [double]$r.data.result[0].value[1]
+                    Write-Host "min(up) = $v"
+                    if ($v -lt 1) { Write-Host 'Есть цель с up = 0, пайплайн падает'; exit 1 }
+                '''
+            }
+        }
     }
     post {
         always {
