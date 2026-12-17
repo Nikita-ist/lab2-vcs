@@ -1,0 +1,29 @@
+﻿
+CSC : warning SCS9999: This package is legacy and is no longer maintained. 
+(https://security-code-scan.github.io/#SCS9999) [D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\ArchiveManager.cs(74,17): warning S2325: Make 'SaveResultsToJson' a static method. 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\ArchiveManager.cs(83,22): warning S5445: 'Path.GetTempFileName()' is insecure. Use 
+'Path.GetRandomFileName()' instead. [D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\ArchiveManager.cs(9,15): warning SA1402: Файл может содержать только один тип 
+(https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1402.html) 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\ArchiveManager.cs(9,15): warning SA1649: Имя файла должно соответствовать имени первого 
+типа (https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1649.html) 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\CompressionSystem.csproj : warning NU1510: PackageReference System.Text.Json не будет 
+урезано. Этот пакет доступен автоматически, и на него не нужно явно ссылаться. Удалите элемент PackageReference.
+D:\Lab3work\CompressionSystem\CompressionSystem.csproj : warning NU1903: У пакета "System.Text.Json" 10.0.0 есть 
+известная уязвимость https://github.com/advisories/GHSA-jhxf-6qff-p2jg (уровень серьезности: высокий)
+D:\Lab3work\CompressionSystem\CompressionSystem.csproj : warning NU1903: У пакета "System.Text.Json" 10.0.0 есть 
+известная уязвимость https://github.com/advisories/GHSA-mr7c-36pq-2g89 (уровень серьезности: высокий)
+D:\Lab3work\CompressionSystem\FileValidator.cs(3,21): warning S3903: Move 'FileValidator' into a named namespace. 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\Logger.cs(3,21): warning S3903: Move 'Logger' into a named namespace. 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\Program.cs(44,5): warning S6966: Await CloseAndFlushAsync instead. 
+[D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+D:\Lab3work\CompressionSystem\Program.cs(68,25): warning SCS0005: Weak random generator 
+(https://security-code-scan.github.io/#SCS0005) [D:\Lab3work\CompressionSystem\CompressionSystem.csproj]
+
+

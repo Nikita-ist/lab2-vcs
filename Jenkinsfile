@@ -24,8 +24,18 @@ pipeline {
         }
         stage('Lint') {
             steps {
-                echo 'Статический анализ (dotnet format)...'
-                bat 'dotnet format CompressionSystem.Tests/CompressionSystem.Tests.csproj --verify-no-changes || exit /b 0'
+                echo 'Статический анализ (Sonar, StyleCop, SecurityCodeScan)...'
+                bat 'dotnet build CompressionSystem/CompressionSystem.csproj --no-incremental > analysis_ci.txt || exit /b 0'
+                bat 'dotnet format CompressionSystem/CompressionSystem.csproj --verify-no-changes || exit /b 0'
+                powershell '''
+                    $w = Get-Content analysis_ci.txt | Select-String ': warning [A-Za-z]+\\d+:' | ForEach-Object { $_.Line.Trim() } | Sort-Object -Unique
+                    Write-Host "Static analysis warnings: $($w.Count)"
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'analysis_ci.txt', allowEmptyArchive: true
+                }
             }
         }
         stage('Test') {

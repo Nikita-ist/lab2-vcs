@@ -1,20 +1,24 @@
-using Serilog;
 using SharpCompress.Compressors.LZMA;
 
 namespace CompressionSystem;
 
 /// <summary>
 /// Узел 4: LZMA (NuGet-пакет SharpCompress). Добавлен в ЛР №1 без изменения ArchiveManager.
-/// Формат: [5 байт свойств][8 байт исходной длины][сжатые данные]
+/// Формат: [5 байт свойств][8 байт исходной длины][сжатые данные].
 /// </summary>
-public class LzmaCompressor : ICompressor
+public sealed class LzmaCompressor : CompressorBase
 {
-    public string Name => "LZMA";
-    public string Extension => ".lzma";
+    private const int PropertiesSize = 5;
 
-    public void Compress(Stream input, Stream output)
+    /// <inheritdoc />
+    public override string Name => "LZMA";
+
+    /// <inheritdoc />
+    public override string Extension => ".lzma";
+
+    /// <inheritdoc />
+    protected override void CompressCore(Stream input, Stream output)
     {
-        Log.Information("[{Algorithm}] Сжатие началось", Name);
         long originalLength = input.Length - input.Position;
 
         var props = new LzmaEncoderProperties();
@@ -26,10 +30,10 @@ public class LzmaCompressor : ICompressor
         input.CopyTo(lzma);
     }
 
-    public void Decompress(Stream input, Stream output)
+    /// <inheritdoc />
+    protected override void DecompressCore(Stream input, Stream output)
     {
-        Log.Information("[{Algorithm}] Распаковка началась", Name);
-        var props = new byte[5];
+        var props = new byte[PropertiesSize];
         input.ReadExactly(props, 0, props.Length);
 
         var lenBytes = new byte[sizeof(long)];

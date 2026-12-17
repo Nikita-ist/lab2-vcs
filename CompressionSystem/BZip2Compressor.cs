@@ -1,23 +1,27 @@
 using ICSharpCode.SharpZipLib.BZip2;
-using Serilog;
 
 namespace CompressionSystem;
 
 /// <summary>Узел 3: BZIP2 (NuGet-пакет SharpZipLib).</summary>
-public class BZip2Compressor : ICompressor
+public sealed class BZip2Compressor : CompressorBase
 {
-    public string Name => "BZIP2";
-    public string Extension => ".bz2";
+    private const int CompressionLevel = 9;
 
-    public void Compress(Stream input, Stream output)
+    /// <inheritdoc />
+    public override string Name => "BZIP2";
+
+    /// <inheritdoc />
+    public override string Extension => ".bz2";
+
+    /// <inheritdoc />
+    protected override void CompressCore(Stream input, Stream output)
     {
-        Log.Information("[{Algorithm}] Сжатие началось", Name);
-        BZip2.Compress(input, output, false, 9);
+        BZip2.Compress(input, output, false, CompressionLevel);
     }
 
-    public void Decompress(Stream input, Stream output)
+    /// <inheritdoc />
+    protected override void DecompressCore(Stream input, Stream output)
     {
-        Log.Information("[{Algorithm}] Распаковка началась", Name);
         BZip2.Decompress(input, output, false);
     }
 }
